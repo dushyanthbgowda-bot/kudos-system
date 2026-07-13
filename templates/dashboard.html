@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kudos Dashboard</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="shell"><header><div><h1>Team Kudos</h1><p>Signed in as {{ current_user.name }}{% if current_user.is_admin %} · Admin{% endif %}</p></div><form method="post" action="/logout"><button class="secondary">Sign out</button></form></header>
+<section class="grid"><section class="panel"><h2>Give kudos</h2><form id="kudos-form"><label>Colleague<select id="recipient" required></select></label><label>Message<textarea id="message" maxlength="500" required placeholder="What did they do brilliantly?"></textarea></label><small><span id="count">0</span>/500</small><button type="submit">Send kudos</button><p id="status"></p></form></section>
+<section class="panel"><h2>Recent kudos</h2><div id="feed"></div><button id="more" class="secondary">Load more</button></section></section></main>
+<script>window.IS_ADMIN={{ 'true' if current_user.is_admin else 'false' }};</script><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

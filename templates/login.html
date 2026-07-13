@@ -1,0 +1,3 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kudos Login</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="shell narrow"><section class="panel"><h1>Kudos Portal</h1><p>Select a demo employee to sign in.</p>{% if error %}<p class="error">{{ error }}</p>{% endif %}<form method="post"><label>Employee<select name="user_id" required><option value="">Select employee</option>{% for user in users %}<option value="{{ user.id }}">{{ user.name }}{% if user.is_admin %} (Admin){% endif %}</option>{% endfor %}</select></label><button type="submit">Sign in</button></form></section></main></body></html>
